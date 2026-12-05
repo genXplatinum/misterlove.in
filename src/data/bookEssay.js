@@ -5,7 +5,7 @@ export const bookEssay = {
   path: `/books/${slug}/`,
   title: 'Your Peace Was Paid For In Blood. Just Not Yours.',
   author: 'Lovepreet Singh',
-  description: 'From Ashoka’s conquest of Kalinga to Partition, an essay on who has paid for peace and freedom, and what can sustain them today.',
+  description: 'A flooded salmon fishery, a border drawn through Punjab and the meat on our plates. Who paid for the peace we take for granted?',
   published: '2026-12-05',
   displayDate: '5 December 2026',
   image: `/og/books-${slug}.png`,
