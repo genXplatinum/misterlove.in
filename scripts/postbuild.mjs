@@ -10,6 +10,7 @@ import { unitNameOf, withVolumeCopy } from '../src/data/writingUnits.js';
 import { pageSurfaceForPath } from '../src/pageSurface.js';
 import { features, featurePath, featureCard, pressIntro, pressCollectionCard } from '../src/data/press.js';
 import { pressIndexBody, pressFeatureBody, pressStructuredData } from './press-static.mjs';
+import { bookEssay, bookEssayContent } from '../src/data/bookEssay.js';
 import {
   pieces,
   writingMeta,
@@ -37,6 +38,12 @@ import {
 
 const SITE = 'https://misterlove.in';
 const today = new Date().toISOString().slice(0, 10);
+const essayUrl = `${SITE}${bookEssay.path}`;
+const essayImage = `${SITE}${bookEssay.image}`;
+const essayImageAlt = `${bookEssay.title} An essay by ${bookEssay.author}`;
+const essayManuscript = bookEssayContent(readFileSync(
+  new URL(`../src/data/book-essays/${bookEssay.slug}.md`, import.meta.url), 'utf8'
+));
 
 const seriesImageFile = (piece) => {
   const imageSlug = piece.ogSlug ?? piece.slug;
@@ -99,7 +106,7 @@ for (const book of books) {
 /* The HTML below promises a route-specific social image. Fail the build before
    deployment if generation was skipped, a filename drifted, or a card has the
    wrong dimensions. PNG stores width and height in the IHDR header. */
-const expectedOgCards = new Set(['writing.png', 'books.png']);
+const expectedOgCards = new Set(['writing.png', 'books.png', bookEssay.image.split('/').at(-1)]);
 expectedOgCards.add(pressCollectionCard.split('/').at(-1));
 for (const feature of features) expectedOgCards.add(featureCard(feature).split('/').at(-1));
 for (const { piece, parts } of editions) {
@@ -208,6 +215,14 @@ const urls = [
     },
   }),
 ];
+
+urls.push(url({
+  loc: essayUrl,
+  lastmod: bookEssay.published,
+  changefreq: 'yearly',
+  priority: '0.8',
+  image: { loc: essayImage, title: bookEssay.title },
+}));
 
 for (const { book, studies } of shelved) {
   urls.push(
@@ -619,6 +634,14 @@ function booksShelfBody(shelved) {
   <h1 class="writingpage__title">${esc(booksMeta.title)}</h1>
   <p class="writingpage__lead">${esc(booksMeta.lead)}</p>
   <p class="mono">${booksTotals.books} ${booksTotals.books === 1 ? 'book' : 'books'} · ${booksTotals.studies} ${booksTotals.studies === 1 ? 'study' : 'studies'} · ${booksTotals.axioms} assumptions examined</p>
+  <article class="book-essay-card">
+    <a href="${bookEssay.path}">
+      <p class="book-essay-card__byline">Essay by ${esc(bookEssay.author)}</p>
+      <h2>${esc(bookEssay.title)}</h2>
+      <p>${esc(bookEssay.description)}</p>
+      <span class="book-essay-card__action">Read the essay <span aria-hidden="true">→</span></span>
+    </a>
+  </article>
   <ol class="shelfmethod__steps">${booksMeta.method
     .map((step) => `<li><span class="mono shelfmethod__n">${esc(step.n)}</span><span class="shelfmethod__t">${esc(step.t)}</span><span class="shelfmethod__d">${esc(step.d)}</span></li>`)
     .join('')}</ol>
@@ -1113,13 +1136,19 @@ shell({
     name: 'Books, taken apart — Lovepreet Singh',
     url: `${SITE}/books/`,
     author: { '@id': `${SITE}/#lovepreet-singh` },
-    hasPart: books.map((b) => ({
+    hasPart: [{
+      '@type': 'Article',
+      headline: bookEssay.title,
+      author: { '@id': `${SITE}/#lovepreet-singh` },
+      url: essayUrl,
+      abstract: bookEssay.description,
+    }, ...books.map((b) => ({
       '@type': 'Book',
       name: `${b.title}: ${b.subtitle}`,
       author: { '@type': 'Person', name: b.author },
       url: `${SITE}/books/${b.slug}/`,
       abstract: b.standfirst,
-    })),
+    }))],
   },
   body: booksShelfBody(shelved),
   css: [ROUTE_CSS.writing, ROUTE_CSS.books],
@@ -1127,6 +1156,7 @@ shell({
   themeColor: BOOKS_GROUND,
   noscript:
     '      <p><strong>Books, taken apart — Lovepreet Singh</strong></p>\n'
+    + `      <p><a href="${bookEssay.path}">${esc(bookEssay.title)}</a></p>\n`
     + shelved
       .map(({ book, studies }) =>
         `      <h2><a href="/books/${book.slug}/">${esc(book.title)} — ${esc(book.author)}</a></h2>\n`
@@ -1136,6 +1166,51 @@ shell({
           .join('\n')}\n      </ul>`
       )
       .join('\n'),
+});
+shells += 1;
+
+shell({
+  path: bookEssay.path.slice(0, -1),
+  title: `${bookEssay.title} | ${bookEssay.author}`,
+  description: bookEssay.description,
+  canonical: essayUrl,
+  keywords: 'peace, freedom, Ashoka, Kalinga, Partition, exploitation',
+  image: essayImage,
+  imageAlt: essayImageAlt,
+  extraMeta: {
+    'article:author': bookEssay.author,
+    'article:published_time': `${bookEssay.published}T00:00:00+05:30`,
+    'article:section': 'Books',
+  },
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: bookEssay.title,
+    description: bookEssay.description,
+    author: { '@type': 'Person', '@id': `${SITE}/#lovepreet-singh`, name: bookEssay.author },
+    mainEntityOfPage: essayUrl,
+    image: essayImage,
+    datePublished: bookEssay.published,
+    inLanguage: 'en',
+    citation: essayManuscript.sources.map(({ href }) => href),
+  },
+  body: `<main id="main"><article class="book-essay container">
+    <header class="book-essay__header">
+      <nav aria-label="Breadcrumb"><a class="link" href="/books/">Books</a></nav>
+      <h1>${esc(bookEssay.title)}</h1>
+      <p>By ${esc(bookEssay.author)} · <time datetime="${bookEssay.published}">${esc(bookEssay.displayDate)}</time></p>
+    </header>
+    <div class="book-essay__body prose">
+      ${essayManuscript.prose.map(({ heading, paragraph }) =>
+        heading ? `<h2>${esc(heading)}</h2>` : `<p>${esc(paragraph)}</p>`
+      ).join('\n      ')}
+      <h2>Sources</h2>
+      <ul>${essayManuscript.sources.map(({ label, href }) =>
+        `<li><a href="${esc(href)}">${esc(label)}</a></li>`
+      ).join('')}</ul>
+    </div>
+    <a class="link" href="/books/">Back to Books</a>
+  </article></main>`,
 });
 shells += 1;
 
@@ -1378,6 +1453,14 @@ for (const [from, to] of Object.entries(RETIRED)) {
 const rssDate = (d) => new Date(`${d}T00:00:00+05:30`).toUTCString();
 
 const items = [
+  `    <item>
+      <title>${esc(bookEssay.title)}</title>
+      <link>${essayUrl}</link>
+      <guid isPermaLink="true">${essayUrl}</guid>
+      <pubDate>${rssDate(bookEssay.published)}</pubDate>
+      <category>Books</category>
+      <description>${esc(bookEssay.description)}</description>
+    </item>`,
   ...editions.filter(({ piece }) => piece.language === 'pa').flatMap(({ piece, parts }) =>
     parts.map((part) => `    <item xml:lang="pa">
       <title>${esc(`${piece.title} / ਪੰਜਾਬੀ ਭਾਗ ${part.n}: ${part.title}`)}</title>

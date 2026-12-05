@@ -38,6 +38,7 @@ import {
   liveStudiesOf,
   isOpen,
 } from '../src/data/books.js';
+import { bookEssay } from '../src/data/bookEssay.js';
 
 const W = 1200;
 const H = 630;
@@ -697,6 +698,18 @@ if (!hindiOnly) {
   const shelfFile = `${OUT}/books.png`;
   let r = render(booksShelfCard(), shelfFile);
   console.log(`${relative(ROOT, shelfFile).padEnd(46)} ${r.w}x${r.h}  ${r.kb.toFixed(0)} KB`);
+  total += r.kb;
+
+  const essayFile = `${ROOT}/public${bookEssay.image}`;
+  r = render(card({
+    kicker: 'Personal essay',
+    title: bookEssay.title,
+    standfirst: bookEssay.description,
+    badge: 'HISTORY',
+    byline: bookEssay.author,
+    accent: 'oxblood',
+  }), essayFile);
+  console.log(`${relative(ROOT, essayFile).padEnd(46)} ${r.w}x${r.h}  ${r.kb.toFixed(0)} KB`);
   total += r.kb;
 
   for (const book of books) {

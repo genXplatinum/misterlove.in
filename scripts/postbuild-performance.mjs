@@ -2,6 +2,7 @@
 // sibling articles or change the rendered markup and stylesheet ordering.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { bookEssay } from '../src/data/bookEssay.js';
 
 const manifest = JSON.parse(readFileSync('dist/.vite/manifest.json', 'utf8'));
 const walk = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
@@ -38,7 +39,9 @@ for (const file of walk('dist')) {
   }
   if (section === 'books') {
     if (!slug && !white) entries.push('src/pages/Books.jsx');
-    if (slug) {
+    if (`/${segments.join('/')}/` === bookEssay.path && language === 'en') {
+      entries.push('src/pages/BookEssay.jsx');
+    } else if (slug) {
       entries.push(`src/pages/${part ? 'Study' : 'Book'}.jsx`);
       const key = `virtual:reader:books:${language}:${slug}`;
       if (manifest[key]) entries.push(key);

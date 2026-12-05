@@ -1,0 +1,63 @@
+.book-essay-card {
+  margin: 0 0 clamp(2.5rem, 5vw, 4.5rem);
+  border-block: 1px solid var(--line);
+}
+
+.book-essay-card > a {
+  display: block;
+  padding-block: clamp(1.35rem, 3vw, 2.5rem);
+}
+
+.book-essay-card__byline {
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.book-essay-card h2 {
+  max-width: 27ch;
+  margin: .45em 0 .35em;
+  font-size: clamp(1.85rem, 4vw, 3.5rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.book-essay-card h2 + p {
+  max-width: 62ch;
+  line-height: 1.6;
+}
+
+.book-essay-card__action {
+  display: inline-block;
+  margin-top: .95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.book-essay {
+  max-width: min(var(--maxw), 56rem);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+
+.book-essay__header {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.book-essay__header h1 {
+  max-width: 22ch;
+  margin-block: .34em .45em;
+  font-size: clamp(2.65rem, 6.25vw, 5.75rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.book-essay__body h2 {
+  margin: 1.8em 0 .75em;
+  font-size: clamp(1.35rem, 2.7vw, 2rem);
+  line-height: 1.3;
+}
+
+.book-essay__body ul {
+  margin-bottom: 2rem;
+}

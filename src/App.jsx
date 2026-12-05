@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import ScrollProgress from './components/ScrollProgress';
 import ErrorBoundary from './components/ErrorBoundary';
 import { pageSurfaceForPath, syncThemeColor } from './pageSurface';
+import { bookEssay } from './data/bookEssay';
 import '@fontsource/eb-garamond/400.css';
 import '@fontsource/eb-garamond/400-italic.css';
 import '@fontsource/source-sans-3/400.css';
@@ -24,6 +25,7 @@ const Article = lazy(() => import('./pages/Article'));
 const Books = lazy(() => import('./pages/Books'));
 const MyBooks = lazy(() => import('./pages/MyBooks'));
 const Book = lazy(() => import('./pages/Book'));
+const BookEssay = lazy(() => import('./pages/BookEssay'));
 const Study = lazy(() => import('./pages/Study'));
 const Press = lazy(() => import('./pages/Press'));
 const PressFeature = lazy(() => import('./pages/Press').then(module => ({ default: module.PressFeature })));
@@ -93,6 +95,7 @@ function AppFrame({ isHome, resetKey }) {
               <Route path="/my-books" element={<MyBooks />} />
               <Route path="/listen" element={<Navigate to="/writing/" replace />} />
               <Route path="/podcasts" element={<Navigate to="/writing/" replace />} />
+              <Route path={bookEssay.path} element={<BookEssay />} />
               <Route path="/books/:book" element={<Book />} />
               <Route path="/books/:book/:study" element={<Study />} />
               <Route path="/hi/books/:book/:study" element={<Study />} />

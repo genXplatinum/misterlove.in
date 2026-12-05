@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal';
 import BookPlate from '../components/BookPlate';
+import BookEssayCard from '../components/BookEssayCard';
 import useBooksRoom from '../components/BooksRoom';
 import { books, booksMeta, booksTotals, liveStudiesOf, isOpen, axiomWord } from '../data/books';
 import { profile } from '../data/site';
@@ -96,6 +97,7 @@ export default function Books() {
       </header>
 
       <div className="container">
+        <BookEssayCard />
         <Reveal className="shelfmethod">
           <span className="mono shelfmethod__title">How I read these books</span>
           <ol className="shelfmethod__steps">
