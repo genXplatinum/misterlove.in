@@ -296,6 +296,14 @@ for (const { piece, parts } of editions) {
 }
 
 urls.push(url({ loc: `${SITE}/press/`, lastmod: today, changefreq: 'monthly', priority: '0.8' }));
+const companionAlternates = [
+  { language: 'en', href: `${SITE}/podcasts/` },
+  { language: 'hi', href: `${SITE}/hi/podcasts/` },
+  { language: 'x-default', href: `${SITE}/podcasts/` },
+];
+for (const path of ['/podcasts/', '/hi/podcasts/']) {
+  urls.push(url({ loc: `${SITE}${path}`, lastmod: today, changefreq: 'monthly', priority: '0.6', alternates: companionAlternates }));
+}
 for (const feature of features) {
   urls.push(url({ loc: SITE + featurePath(feature), lastmod: today, changefreq: 'yearly', priority: '0.6', image: { loc: SITE + featureCard(feature), title: feature.cardTitle.replace(/&/g, '&amp;') } }));
 }

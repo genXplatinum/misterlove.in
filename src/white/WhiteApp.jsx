@@ -163,6 +163,13 @@ function WhiteBooks() {
   return <section className="white-archive white-shell"><PageMeta title="Books, read closely | MisterLove" description="Close readings of Chesterton, Horace and Harari by Lovepreet Singh, examining what each book claims and how its arguments hold up." /><header className="white-page-heading"><p>The reading shelf</p><h1>Books, read closely.</h1><p>I look at what each book claims and make the strongest case for its argument before checking the assumptions and evidence.</p></header><div className="white-reading-list">{books.map(book => <article key={book.slug}><Link to={`/books/${book.slug}`}><div className="white-reading-credit"><span>{book.author}</span><span>{book.bookYear}</span></div><h2>{book.title}</h2><p className="white-reading-subtitle">{book.subtitle}</p><p>{book.standfirst}</p><div className="white-reading-bottom"><span>{liveStudiesOf(book)} {liveStudiesOf(book) === 1 ? 'published study' : 'published studies'}</span><span>Read the studies <Arrow /></span></div></Link></article>)}</div><details className="white-book-method"><summary>How I read these books <span aria-hidden="true">+</span></summary><div>{booksMeta.method.map(step => <section key={step.n}><h3>{step.t}</h3><p>{step.d}</p></section>)}</div></details></section>;
 }
 
+function OpenCompanionPage() {
+  // Client-side navigation needs a full document load for the standalone
+  // companion. Direct visits already receive its static HTML from the server.
+  useEffect(() => { window.location.reload(); }, []);
+  return null;
+}
+
 function WhiteNotFound() {
   return <section className="white-shell white-empty"><PageMeta title="Page not found | MisterLove" description="This page could not be found." /><h1>Page not found.</h1><p>The address may have changed.</p><Link to="/writing" className="white-button">Browse the writing <Arrow /></Link></section>;
 }
@@ -180,7 +187,10 @@ function WhiteFrame() {
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.getElementById('main')?.focus({ preventScroll: true });
   }, [location.pathname, location.hash]);
-  return <div className="white-site"><a className="white-skip" href="#main">Skip to content</a><WhiteNav /><main id="main" tabIndex="-1"><Suspense fallback={<div className="white-shell white-loading" role="status">Loading the page…</div>}><Routes><Route path="/" element={<WhiteHome />} /><Route path="/about" element={<WhiteAbout />} /><Route path="/writing" element={<WhiteWriting />} /><Route path="/writing/:slug" element={<Topic />} /><Route path="/hi/writing/:slug" element={<Topic />} /><Route path="/pa/writing/:slug" element={<Topic />} /><Route path="/writing/:slug/:part" element={<Article />} /><Route path="/hi/writing/:slug/:part" element={<Article />} /><Route path="/pa/writing/:slug/:part" element={<Article />} /><Route path="/my-books" element={<MyBooks />} /><Route path="/listen" element={<Navigate to="/writing/" replace />} /><Route path="/books" element={<WhiteBooks />} /><Route path="/books/:book" element={<Book />} /><Route path="/books/:book/:study" element={<Study />} /><Route path="/hi/books/:book/:study" element={<Study />} /><Route path="/press" element={<Press />} /><Route path="/press/:slug" element={<PressFeature />} /><Route path="*" element={<WhiteNotFound />} /></Routes></Suspense></main><WhiteFooter /><ReaderCovers /></div>;
+  return <div className="white-site"><a className="white-skip" href="#main">Skip to content</a><WhiteNav /><main id="main" tabIndex="-1"><Suspense fallback={<div className="white-shell white-loading" role="status">Loading the page…</div>}><Routes><Route path="/" element={<WhiteHome />} /><Route path="/about" element={<WhiteAbout />} /><Route path="/writing" element={<WhiteWriting />} /><Route path="/writing/:slug" element={<Topic />} /><Route path="/hi/writing/:slug" element={<Topic />} /><Route path="/pa/writing/:slug" element={<Topic />} /><Route path="/writing/:slug/:part" element={<Article />} /><Route path="/hi/writing/:slug/:part" element={<Article />} /><Route path="/pa/writing/:slug/:part" element={<Article />} /><Route path="/my-books" element={<MyBooks />} /><Route path="/listen" element={<Navigate to="/writing/" replace />} />
+        <Route path="/podcasts" element={<OpenCompanionPage />} />
+        <Route path="/hi/podcasts" element={<OpenCompanionPage />} />
+        <Route path="/books" element={<WhiteBooks />} /><Route path="/books/:book" element={<Book />} /><Route path="/books/:book/:study" element={<Study />} /><Route path="/hi/books/:book/:study" element={<Study />} /><Route path="/press" element={<Press />} /><Route path="/press/:slug" element={<PressFeature />} /><Route path="*" element={<WhiteNotFound />} /></Routes></Suspense></main><WhiteFooter /><ReaderCovers /></div>;
 }
 
 export default function WhiteApp() {

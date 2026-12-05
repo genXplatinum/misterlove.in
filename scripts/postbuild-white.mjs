@@ -86,7 +86,7 @@ try {
   }).replace(/\s+/g, ' ').trim();
   for (const file of originals) {
     const path = '/' + file.replaceAll('\\', '/').replace(/^dist\//, '').replace(/index\.html$/, '');
-    if (path === '/writing/' || path === '/books/') continue;
+    if (path === '/writing/' || path === '/books/' || path === '/hi/podcasts/') continue;
     const html = readFileSync(file, 'utf8');
     const originalMain = html.match(/<main id="main"[\s\S]*?<\/main>/)?.[0];
     if (!originalMain) {

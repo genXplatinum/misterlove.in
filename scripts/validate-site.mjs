@@ -50,6 +50,16 @@ for (const file of files.filter(file => file.endsWith('.css'))) {
   const css = readFileSync(file, 'utf8');
   for (const [, value] of css.matchAll(/url\(["']?([^)'"\s]+)["']?\)/g)) checkRef(value, file);
 }
+// The printed QR originally pointed to an audio route. Edition promotion
+// and audio retirement must both preserve the new companion pages.
+for (const route of ['podcasts', 'hi/podcasts']) {
+  const index = join(route, 'index.html');
+  const source = readFileSync(join('public', index), 'utf8');
+  const built = readFileSync(join(root, index), 'utf8');
+  const body = source.match(/<body\b[\s\S]*?<\/body>/i)?.[0];
+  assert.ok(body && built.includes(body), `Printed-book companion replaced: /${route}/`);
+  assert.doesNotMatch(built, /<meta\b[^>]*http-equiv=["']refresh["']/i);
+}
 for (const file of walk('public').filter(file => file.endsWith('.pdf'))) {
   assert.ok(readFileSync(file).equals(readFileSync(join(root, relative('public', file)))), `PDF bytes changed: ${file}`);
 }

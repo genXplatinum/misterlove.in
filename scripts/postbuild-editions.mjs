@@ -14,6 +14,8 @@ function moveOriginalPages() {
     mkdirSync(target, { recursive: true });
     for (const entry of readdirSync(source, { withFileTypes: true })) {
       const from = join(source, entry.name), to = join(target, entry.name);
+      // This printed-book companion is independent of the site editions.
+      if (from === join(dist, 'hi', 'podcasts')) continue;
       if (entry.isDirectory()) movePages(from, to);
       else if (entry.name.endsWith('.html')) renameSync(from, to);
       else copyFileSync(from, to);
@@ -25,11 +27,6 @@ function moveOriginalPages() {
   for (const route of ['books', 'writing', 'press', 'hi', 'pa', 'my-books', 'listen', 'observatory']) {
     const source = join(dist, route);
     if (existsSync(source)) movePages(source, join(original, route));
-  }
-  const podcastRedirect = join(dist, 'podcasts', 'index.html');
-  if (existsSync(podcastRedirect)) {
-    mkdirSync(join(original, 'podcasts'), { recursive: true });
-    renameSync(podcastRedirect, join(original, 'podcasts', 'index.html'));
   }
 }
 
@@ -122,7 +119,6 @@ function rewriteOriginalEdition() {
         if (path === join(original, 'observatory', 'index.html')) {
           html = html.replaceAll('url=/', 'url=/original/').replace('location.replace("/"+location.search+location.hash)', 'location.replace("/original/"+location.search+location.hash)');
         }
-        if (path === join(original, 'podcasts', 'index.html')) html = html.replaceAll('url=/listen/', 'url=/original/listen/');
         writeFileSync(path, html);
       }
     }

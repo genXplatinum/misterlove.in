@@ -6,6 +6,8 @@ import { join } from 'node:path';
 
 for (const base of ['', '/original', '/white']) {
   for (const route of ['listen', 'podcasts']) {
+    // All four Forgotten Gods paperback covers point at the root /podcasts.
+    if (base === '' && route === 'podcasts') continue;
     const target = `${base === '/original' ? base : ''}/writing/`;
     const dir = `dist${base}/${route}`;
     mkdirSync(dir, { recursive: true });

@@ -17,6 +17,20 @@ const base = hasCustomDomain
 // https://vite.dev/config/
 export default defineConfig({
   base,
-  plugins: [react(), readerChunks()],
+  plugins: [
+    react(),
+    readerChunks(),
+    {
+      name: 'forgotten-gods-static-companion',
+      configureServer(server) {
+        // GitHub Pages serves directory indexes. Vite's dev server needs the
+        // exact public filename or it falls back to the React site instead.
+        server.middlewares.use((request, _response, next) => {
+          request.url = request.url.replace(/^(\/(?:hi\/)?podcasts)\/?(?=\?|$)/, '$1/index.html')
+          next()
+        })
+      },
+    },
+  ],
   build: { manifest: true },
 })
