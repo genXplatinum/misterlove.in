@@ -91,6 +91,8 @@ h1 span { display: block; }
 .jump { display: inline-flex; min-height: 44px; align-items: center; margin-top: 1.65rem; padding: .55rem 1.2rem; color: var(--night); background: var(--paper); border: 1px solid var(--paper); border-radius: .22rem; text-decoration: none; font-weight: 600; }
 .jump:hover { background: var(--gold); border-color: var(--gold); }
 .jump:focus-visible { outline-color: var(--gold); }
+.source-link { display: inline-flex; align-items: center; min-height: 44px; margin-inline-start: 1.35rem; color: var(--gold); font-weight: 550; font-size: .97rem; }
+@media (max-width: 73rem) { .source-link { display: flex; width: fit-content; margin: .45rem 0 0; } }
 .hero-art { width: 54%; justify-self: end; margin-block: 2rem; mix-blend-mode: screen; }
 .hero-art img { display: block; width: 100%; height: auto; filter: saturate(.86); }
 .hero-art figcaption { display: flex; justify-content: space-around; gap: 1em; margin-top: 1rem; font: 400 1rem/1.5 var(--reading); color: #d8c7a5; }
@@ -134,6 +136,7 @@ h3 { font-size: clamp(1.75rem,2.4vw,2.45rem); line-height: 1.12; margin-top: .5r
   .hero-art figcaption { font-size: .9rem; margin-top: .55rem; }
   .hero .intro { grid-row: 5; margin: 0; max-width: 32rem; }
   .hero .jump { grid-row: 6; margin-top: 1.2rem; }
+  .hero .source-link { grid-column: 2; grid-row: 7; justify-self: start; }
   :lang(hi) .hero h1 { font-size: clamp(2.8rem,10vw,4.5rem); line-height: 1.42; }
   .pair { margin-top: 1.3rem; }
   .volume { column-gap: 1.2rem; }

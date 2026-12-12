@@ -311,6 +311,7 @@ for (const { piece, parts } of editions) {
 }
 
 urls.push(url({ loc: `${SITE}/press/`, lastmod: today, changefreq: 'monthly', priority: '0.8' }));
+urls.push(url({ loc: `${SITE}/sources/forgotten-gods/`, lastmod: today, changefreq: 'monthly', priority: '0.6' }));
 const companionAlternates = [
   { language: 'en', href: `${SITE}/podcasts/` },
   { language: 'hi', href: `${SITE}/hi/podcasts/` },
