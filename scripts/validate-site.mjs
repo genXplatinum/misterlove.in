@@ -52,7 +52,7 @@ for (const file of files.filter(file => file.endsWith('.css'))) {
 }
 // The printed QR originally pointed to an audio route. Edition promotion
 // and audio retirement must both preserve the new companion pages.
-for (const route of ['podcasts', 'hi/podcasts']) {
+for (const route of ['podcasts', 'hi/podcasts', 'sources/forgotten-gods', 'hi/sources/forgotten-gods']) {
   const index = join(route, 'index.html');
   const source = readFileSync(join('public', index), 'utf8');
   const built = readFileSync(join(root, index), 'utf8');

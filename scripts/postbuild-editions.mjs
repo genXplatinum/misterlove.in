@@ -14,8 +14,8 @@ function moveOriginalPages() {
     mkdirSync(target, { recursive: true });
     for (const entry of readdirSync(source, { withFileTypes: true })) {
       const from = join(source, entry.name), to = join(target, entry.name);
-      // This printed-book companion is independent of the site editions.
-      if (from === join(dist, 'hi', 'podcasts')) continue;
+      // The Hindi book companion and source guide keep the paths printed in the books.
+      if (from === join(dist, 'hi', 'podcasts') || from === join(dist, 'hi', 'sources', 'forgotten-gods')) continue;
       if (entry.isDirectory()) movePages(from, to);
       else if (entry.name.endsWith('.html')) renameSync(from, to);
       else copyFileSync(from, to);

@@ -1,5 +1,7 @@
 /* The source guide shares the masthead, type and ink colours of the book companion. */
 [hidden]{display:none!important}
+.mast nav .switch{color:var(--gold)}
+@media(max-width:42rem){.mast nav a:not(.switch){display:none}.mast nav .switch{display:inline-flex}}
 html{scroll-padding-top:6.85rem;scroll-behavior:auto}
 .mast nav a:last-child{color:var(--gold)}
 .heading{background:var(--night);color:var(--paper)}

@@ -1,0 +1,14 @@
+.opening h1,.edition h2,.group h3{letter-spacing:normal;line-height:1.42}
+.opening h1{font-size:clamp(3rem,5.8vw,5.65rem);margin:.18em 0 .12em}
+.signature{font-style:normal;line-height:1.5;font-size:clamp(1.28rem,2vw,1.75rem)}
+.tools nav a,.location,.who,.group h3 span,.edition h2 span,.contents a,.contents .vn,.find input,.mast nav a{line-height:1.6}
+.contents a{padding-block:.29rem}
+.explanation,.annotation{line-height:1.8}
+.work{line-height:1.43}
+@media(max-width:42rem){
+  .opening h1{font-size:clamp(2.25rem,9vw,3.45rem);max-width:6em;margin:.24em 0 .12em}
+  .opening img{width:38%}
+  .edition h2{font-size:clamp(1.86rem,7.45vw,2.35rem)}
+  .group h3{font-size:1.55rem}
+  .find input{letter-spacing:normal}
+}
