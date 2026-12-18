@@ -181,6 +181,12 @@ const url = ({ loc, lastmod, changefreq, priority, image, alternates = [] }) => 
 
 const urls = [
   url({
+    loc: `${SITE}/sources/the-sacred-mirage/volume-2/`,
+    lastmod: '2026-12-18',
+    changefreq: 'yearly',
+    priority: '0.6',
+  }),
+  url({
     loc: `${SITE}/`,
     lastmod: today,
     changefreq: 'monthly',
